@@ -473,7 +473,7 @@ Extent Report + Log4j2 Logs
 * TestNG Execution
 * Maven Build Support
 * Easy Maintenance
-* Scalable Framework
+* Scalable framework
 
 ---
 
