@@ -106,6 +106,8 @@ Add all required dependencies.
 9. JavaFaker
 10. JSON Schema Validator
 11. Log4j2
+<img width="1536" height="1024" alt="REST Assured Dependencies Infographic" src="https://github.com/user-attachments/assets/9fb32be6-b552-4418-87bb-156d2ef42137" />
+
 
 ### Maven Plugins
 
