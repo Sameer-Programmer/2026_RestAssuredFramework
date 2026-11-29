@@ -1,4 +1,8 @@
 Step 4 -
+Create a Routes class.
+Purpose:
+Store Base URL
+Store API Endpoints
 In Routes class we Maintain Only URLS
 Base Url
 Other urls

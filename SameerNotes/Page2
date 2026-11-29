@@ -1,4 +1,4 @@
-  Steps - Framwork Initilization
+  Steps - Framework Initialization
 ---------------------
 Step 1- Create Maven Project
 Step 2-Update POM.XML file
@@ -6,7 +6,7 @@ Create folder structure
 Under Test/Java
 -api.endpoints
 -api.payload
--api.tes
+-api.test
 -api.utilities
 
 Step 3-Folder from the Project Root

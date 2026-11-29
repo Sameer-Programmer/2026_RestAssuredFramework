@@ -1,497 +1,307 @@
-# REST Assured API Automation Framework
+﻿# REST Assured API Automation Framework
 
-## Overview
+A Java-based API test automation framework for testing the Swagger Petstore User API with REST Assured and TestNG.
 
-This project is a **Hybrid/Data-Driven REST Assured API Automation Framework** developed using **Java, REST Assured, TestNG, Maven, Apache POI, Extent Reports, and Log4j2**.
+## What This Framework Does
 
-The framework is designed to achieve:
+This framework demonstrates an approach to API automation that separates:
 
-* **Reusability** – Common methods and utilities can be reused across multiple test cases.
-* **Maintainability** – URLs, payloads, test data, and configurations are maintained separately.
-* **Readability** – Organized project structure with modular design and meaningful logging.
+- API endpoints and HTTP requests
+- Test data and payload objects
+- Test scenarios and assertions
+- Configuration and URL management
+- Reports and application logs
 
----
+It supports reusable CRUD operations, generated test data, Excel-driven test data, Extent HTML reports, and Log4j2 logging.
 
-# Framework Objectives
+## Technology Stack
 
-* Reusability
-* Maintainability
-* Readability
+| Technology | Purpose |
+|---|---|
+| Java 21 | Programming language |
+| REST Assured 5.5.6 | HTTP request creation and response validation |
+| TestNG 7.11.0 | Test management and execution |
+| Maven | Dependency management and build execution |
+| Apache POI | Reading Excel test data |
+| Java Faker | Generating unique user data |
+| Extent Reports 5.1.2 | HTML test reporting |
+| Log4j2 2.24.3 | Console and file logging |
+| Jackson/Gson/org.json | JSON support |
 
----
+## API Under Test
 
-# Framework Development Phases
+The framework tests the Swagger Petstore User API:
 
-## Phase 1 – Understanding Requirements
+- Swagger: `https://petstore.swagger.io`
+- Base URL: `https://petstore.swagger.io/v2`
 
-Before automation starts, understand the API specifications.
+| Operation | Method | Endpoint |
+|---|---|---|
+| Create user | POST | `/v2/user` |
+| Read user | GET | `/v2/user/{username}` |
+| Update user | PUT | `/v2/user/{username}` |
+| Delete user | DELETE | `/v2/user/{username}` |
 
-* Functional Requirements
-* Swagger/OpenAPI Documentation
+> The Petstore API is a public demo service. Tests should be run responsibly and may depend on the availability of the external service.
 
----
+## Project Structure
 
-## Phase 2 – Choose Automation Tool
-
-Technology Stack:
-
-* Java
-* REST Assured Library
-* Maven
-* TestNG
-
----
-
-## Phase 3 – Framework Design
-
-Design a modular Hybrid/Data-Driven Framework.
-
-Separate the project into:
-
-* Endpoints
-* Payloads
-* Tests
-* Utilities
-* Reports
-* Logs
-
----
-
-## Phase 4 – Framework Development
-
-Develop reusable components.
-
-Implement:
-
-* CRUD APIs
-* Payload classes
-* Utilities
-* Reports
-* Logging
-
----
-
-## Phase 5 – Execution & Continuous Integration
-
-Execute tests using:
-
-* TestNG XML
-* Maven
-* Jenkins (CI)
-
----
-
-# Framework Initialization
-
-## Step 1 – Create Maven Project
-
-Create a Maven project and configure the Java version.
-
----
-
-## Step 2 – Update pom.xml
-
-Add all required dependencies.
-
-### Dependencies
-
-1. REST Assured
-2. Json Path
-3. org.json
-4. TestNG
-5. Java Faker
-6. Apache POI
-7. Apache POI OOXML
-8. Extent Reports
-9. JavaFaker
-10. JSON Schema Validator
-11. Log4j2
-
-### Maven Plugins
-
-* maven-compiler-plugin
-* maven-surefire-plugin
-
----
-
-# Project Structure
-
-```
-Project
-│
-├── Reports
-├── Logs
+```text
+2026_RestAssuredFramework/
 ├── pom.xml
-├── testng.xml
-│
-└── src
-    └── test
-        ├── java
-        │   ├── api.endpoints
-        │   ├── api.payload
-        │   ├── api.tests
-        │   └── api.utilities
-        │
-        └── resources
+├── testNg.xml
+├── TestData/
+│   └── API_Automation_TestData.xlsx
+├── Reports/
+├── Logs/
+└── src/
+    └── test/
+        ├── java/api/
+        │   ├── endPoints/
+        │   │   ├── Routes.java
+        │   │   ├── UserEndPoints.java
+        │   │   └── UserEndPoints2.java
+        │   ├── payload/
+        │   │   └── User.java
+        │   ├── test/
+        │   │   ├── UserTests.java
+        │   │   ├── UserTests2.java
+        │   │   └── DDTests.java
+        │   └── utilities/
+        │       ├── DataProviders.java
+        │       ├── ExcelUtility.java
+        │       └── ExtentReportManager.java
+        └── resources/
             ├── routes.properties
             └── log4j2.xml
 ```
 
----
+## Framework Components
 
-# Step 3 – Create Project Folders
+### Endpoint and Route Classes
 
-Project Root
+- `Routes.java` stores URLs as Java constants.
+- `UserEndPoints.java` sends CRUD requests using those constants.
+- `UserEndPoints2.java` demonstrates configuration through `routes.properties`.
+- `ResourceBundle` loads endpoint URLs from `src/test/resources/routes.properties`.
 
-```
-Reports
-Logs
-```
+Using `UserEndPoints2` avoids changing Java code when an endpoint URL changes.
 
-Test Source
+### Payload Class
 
-```
-api.endpoints
-api.payload
-api.tests
-api.utilities
-```
+`User.java` is a plain Java object (POJO) that represents the Petstore user payload.
 
----
+It contains:
 
-# Step 4 – Routes Class
+- `id`
+- `username`
+- `firstName`
+- `lastName`
+- `email`
+- `password`
+- `phone`
+- `userStatus`
 
-Create a **Routes** class.
+REST Assured serializes this object into the JSON request body.
 
-Purpose:
+### Test Classes
 
-* Store Base URL
-* Store API Endpoints
+- `UserTests.java` creates, reads, updates, and deletes a user using Java Faker-generated data and hardcoded routes.
+- `UserTests2.java` performs the same CRUD flow using URLs loaded from `routes.properties`. This is the class currently selected in `testNg.xml`.
+- `DDTests.java` creates users and deletes them using values supplied by TestNG data providers.
 
-Example
+Tests use TestNG priority to control order where dependent operations are required.
 
-```
-Base URL
-https://petstore.swagger.io/v2
+### Excel Data-Driven Testing
 
-Create User URL
+`ExcelUtility.java` reads `.xlsx` files with Apache POI.
 
-Get User URL
+`DataProviders.java` provides two TestNG data providers:
 
-Update User URL
+- `Data` — supplies complete user rows to `DDTests.testPostUser`.
+- `UserNames` — supplies usernames to `DDTests.testDeleteUserByName`.
 
-Delete User URL
-```
+The default Excel file is:
 
-Keeping URLs in one place makes maintenance easy.
-
----
-
-# Step 5 – User Endpoint Implementation
-
-Create:
-
-* UserEndPoints.java
-* User POJO Class
-
-### User POJO
-
-Contains
-
-* Variables
-* Getters
-* Setters
-
-The POJO object stores request payload data.
-
-### UserEndPoints
-
-Implement CRUD operations.
-
-* Create User
-* Read User
-* Update User
-* Delete User
-
-Each method internally sends the REST Assured request.
-
----
-
-# Step 6 – Create Test Classes
-
-Create
-
-```
-UserTests.java
+```text
+TestData/API_Automation_TestData.xlsx
 ```
 
-Responsibilities
+It is read from the sheet named `Sheet1`. The first row is treated as a header, and data starts on the second row.
 
-* Create Payload
-* Call Endpoint Methods
-* Validate Response
-* Assert Status Codes
+### Reporting
 
----
+`ExtentReportManager.java` implements TestNG's `ITestListener` interface and:
 
-# Step 7 – Data Driven Testing
+- Creates a timestamped HTML report
+- Records passed, failed, and skipped tests
+- Adds environment details
+- Saves the report under `Reports/`
+- Attempts to open the report after execution
 
-Create an Excel file containing user data.
+### Logging
 
-Example
+`log4j2.xml` configures logging to:
 
-```
-UserID
-Username
-FirstName
-LastName
-Email
-Password
-Phone
-```
+- The IDE or terminal console
+- `Logs/Automation.log`
 
-Create utility classes
+Test classes use Log4j2 to record major actions and execution status.
 
-* ExcelUtility
-* DataProviders
+## Prerequisites
 
-The Data Provider reads data from Excel and supplies it to TestNG test methods.
+Install:
 
-Benefits
+1. Java JDK 21
+2. Apache Maven 3.8 or later
+3. An IDE such as IntelliJ IDEA or Eclipse (optional)
+4. Internet access for the public Petstore API
 
-* No hardcoded test data
-* Easy maintenance
-* Multiple data execution
+Verify the installation:
 
----
-
-# Step 8 – Generate Extent Reports
-
-Create
-
-```
-ExtentReportUtility
+```powershell
+java -version
+mvn -version
 ```
 
-Execute tests using
+## Setup
 
-```
-testng.xml
-```
+Clone the repository and open it in an IDE as a Maven project:
 
-Generate rich HTML reports containing
-
-* Passed Tests
-* Failed Tests
-* Skipped Tests
-* Execution Time
-* Screenshots (if implemented)
-
----
-
-# Step 9 – Logging with Log4j2
-
-## Dependencies
-
-Add Log4j2 dependencies in pom.xml.
-
-Create
-
-```
-src/test/resources/log4j2.xml
+```powershell
+git clone https://github.com/Sameer-Programmer/2026_RestAssuredFramework.git
+cd 2026_RestAssuredFramework
+mvn clean test
 ```
 
-Example location
+Alternatively, open `pom.xml` in IntelliJ IDEA and allow Maven to download dependencies.
 
-```
-src/test/resources/log4j2.xml
-```
+## Test Execution
 
-Also create
+### Run the TestNG Suite Through Maven
 
-```
-Logs
+```powershell
+mvn clean test
 ```
 
-folder in the project root.
+Maven Surefire is configured to use `testNg.xml`.
 
-### Configure Logger
+### Run a TestNG Suite Directly
 
-Import
-
-```java
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+```powershell
+mvn test -Dsurefire.suiteXmlFiles=testNg.xml
 ```
 
-Create Logger
+Or run `testNg.xml` from IntelliJ IDEA or Eclipse using the TestNG runner.
 
-```java
-private static final Logger logger =
-LogManager.getLogger(UserTests.class);
+### Run Individual Test Classes
+
+Select and run one test class from:
+
+- `src/test/java/api/test/UserTests.java`
+- `src/test/java/api/test/UserTests2.java`
+- `src/test/java/api/test/DDTests.java`
+
+To enable or disable classes in the suite, edit `testNg.xml`:
+
+```xml
+<class name="api.test.UserTests2" />
 ```
 
-Use logging inside every test.
+## Test Execution Flow
 
-Example
-
-```java
-@Test(priority = 1)
-public void testPostUser() {
-
-    logger.info("******** Create User ********");
-
-    Response response =
-            UserEndPoints.createUser(userPayload);
-
-    response.then().log().all();
-
-    Assert.assertEquals(response.getStatusCode(), 200);
-
-    logger.info("******** User Created Successfully ********");
-}
+```text
+TestNG Suite
+    |
+    v
+Test Class
+    |
+    +--> Java Faker or Excel data
+    |
+    v
+User payload (POJO)
+    |
+    v
+User endpoint class
+    |
+    +--> Routes.java OR routes.properties
+    |
+    v
+REST Assured sends HTTP request
+    |
+    v
+Petstore API returns HTTP response
+    |
+    v
+TestNG assertions validate status/results
+    |
+    +--> Extent HTML report
+    +--> Log4j2 console and file logs
 ```
 
-Benefits
+## Changing the Environment or Endpoints
 
-* Easy debugging
-* Better execution tracking
-* Professional execution logs
+Update `src/test/resources/routes.properties`:
 
----
-
-# Step 10 – Externalize URLs Using Properties File
-
-Instead of hardcoding URLs inside the Routes class, move them to a properties file.
-
-Create
-
-```
-routes.properties
+```properties
+post_url=https://petstore.swagger.io/v2/user
+get_url=https://petstore.swagger.io/v2/user/{username}
+update_url=https://petstore.swagger.io/v2/user/{username}
+delete_url=https://petstore.swagger.io/v2/user/{username}
 ```
 
-inside
+After changing an URL, rerun the tests. No endpoint-code change is required when using `UserEndPoints2`.
 
-```
-src/test/resources
-```
+## Generated Outputs
 
-Create
+| Output | Location |
+|---|---|
+| HTML Extent report | `Reports/Test-Report-YYYY.MM.dd.HH.mm.ss.html` |
+| Application log | `Logs/Automation.log` |
+| Maven build files | `target/` |
 
-```
-UserEndPoints2.java
-```
+## Framework Design Principles
 
-Read URLs from
+- Separate test logic from endpoint definitions
+- Reuse CRUD request methods
+- Keep payload structure in a POJO
+- Externalize URLs in a properties file
+- Separate test data from test code
+- Log every major test action
+- Generate reusable and human-readable reports
+- Use Maven and TestNG for repeatable execution
 
-```
-routes.properties
-```
+## Example Maintenance Scenario
 
-Create
+For example, if the Petstore User endpoint changes:
 
-```
-UserTests2.java
-```
+1. Update `routes.properties`.
+2. Keep the test methods unchanged.
+3. Rerun the suite.
+4. Review the Extent report and Log4j2 output.
 
-Execute using
+## Known Limitations
 
-```
-testng.xml
-```
+- Public API behavior may change or be unavailable.
+- CRUD tests depend on username creation and API state.
+- The test suite is configured for sequential execution.
+- Browser parameters in `testNg.xml` are metadata and do not control browser execution because this is an API framework.
+- No authentication configuration is currently included.
 
-Benefits
+## Future Enhancements
 
-* Environment independent
-* Easy URL updates
-* Better maintainability
+- Environment-specific configuration profiles
+- Authentication support
+- Parallel TestNG execution
+- API response schema validation
+- API chaining
+- Retry and timeout configuration
+- CI/CD integration with Jenkins or GitHub Actions
+- Better data cleanup for test-created users
+- Additional User, Store, and Pet modules
 
----
+![REST Assured API Automation Framework Infographic.png](../../../Downloads/REST%20Assured%20API%20Automation%20Framework%20Infographic.png)
 
-# Execution Flow
-
-```
-TestNG XML
-      │
-      ▼
-UserTests
-      │
-      ▼
-Data Provider (Optional)
-      │
-      ▼
-Excel Utility
-      │
-      ▼
-Payload (POJO)
-      │
-      ▼
-UserEndPoints
-      │
-      ▼
-Routes / routes.properties
-      │
-      ▼
-REST Assured API Request
-      │
-      ▼
-Response Validation
-      │
-      ▼
-Extent Report + Log4j2 Logs
-```
-
----
-
-# Technologies Used
-
-* Java
-* Maven
-* REST Assured
-* TestNG
-* Apache POI
-* Java Faker
-* Extent Reports
-* Log4j2
-* JSON Schema Validator
-* org.json
-
----
-
-# Features
-
-* Hybrid Framework
-* Data-Driven Testing
-* Reusable CRUD Methods
-* POJO Payload Design
-* Externalized API URLs
-* Excel Data Provider
-* Extent HTML Reports
-* Log4j2 Logging
-* TestNG Execution
-* Maven Build Support
-* Easy Maintenance
-* Scalable Framework
-
----
-
-# Future Enhancements
-
-* Jenkins CI/CD Integration
-* GitHub Actions
-* Parallel Execution
-* Environment Profiles (QA/UAT/Production)
-* Retry Mechanism
-* Request & Response Filters
-* Allure Reports
-* Docker Support
-* API Chaining
-* Authentication Modules (OAuth2, JWT, Basic Auth)
-
----
-
-# Author
+## Author
 
 **Mohammed Sameer**
-
-REST Assured API Automation Framework developed for learning and enterprise-level API automation using Java and REST Assured.
