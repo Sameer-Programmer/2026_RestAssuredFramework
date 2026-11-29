@@ -300,7 +300,10 @@ For example, if the Petstore User endpoint changes:
 - Better data cleanup for test-created users
 - Additional User, Store, and Pet modules
 
-![REST Assured API Automation Framework Infographic.png](../../../Downloads/REST%20Assured%20API%20Automation%20Framework%20Infographic.png)
+<img width="1536" height="1024" alt="REST Assured API Automation Framework Infographic" src="https://github.com/user-attachments/assets/bdae5a55-0965-4510-b8dc-ebbf4c3e1e46" />
+
+<img width="1536" height="1024" alt="REST Assured Dependencies Infographic" src="https://github.com/user-attachments/assets/85e2d79a-3d9a-4136-85f4-ad94a5f37804" />
+
 
 ## Author
 
