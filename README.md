@@ -445,6 +445,19 @@ Extent Report + Log4j2 Logs
 
 ---
 
+# Run Tests in Jenkins
+
+This repository includes a `Jenkinsfile` for a Windows Jenkins agent. The agent must have Java 21 and Maven available on `PATH`, plus the Jenkins Pipeline and Credentials plugins.
+
+1. In Jenkins, add a **Secret text** credential with ID `petstore-api-key` and store the Petstore API key in it.
+2. Create a Pipeline job that loads this repository's `Jenkinsfile` from SCM.
+3. Run the job. Jenkins injects the credential as `API_KEY`; the Pet endpoint client reads it without printing it in the Maven command.
+4. TestNG results and generated Surefire/Extent reports are published or archived after each build.
+
+The pipeline intentionally fails when an assertion fails. Some negative tests currently check the published Swagger contract, and the live sample Petstore API has been observed to behave differently for certain invalid inputs; those failures surface that contract mismatch for review.
+
+---
+
 # Technologies Used
 
 * Java
