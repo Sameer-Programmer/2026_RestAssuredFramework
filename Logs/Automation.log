@@ -54,3 +54,11 @@
 2026-11-30 00:29:11 [main] INFO  api.test.UserTests2 - ********  User is Updated***************
 2026-11-30 00:29:11 [main] INFO  api.test.UserTests2 - ********User is Deleting***************
 2026-11-30 00:29:12 [main] INFO  api.test.UserTests2 - ********  Deleted User***************
+2026-11-30 09:13:07 [main] INFO  api.test.UserTests - ********Create user***************
+2026-11-30 09:13:10 [main] INFO  api.test.UserTests - ******** User Created***************
+2026-11-30 09:13:10 [main] INFO  api.test.UserTests - ********Read user***************
+2026-11-30 09:13:11 [main] INFO  api.test.UserTests - ******** userRead info didplayed***************
+2026-11-30 09:13:11 [main] INFO  api.test.UserTests - ********Updating  user***************
+2026-11-30 09:13:12 [main] INFO  api.test.UserTests - ********  User is Updated***************
+2026-11-30 09:13:12 [main] INFO  api.test.UserTests - ********User is Deleting***************
+2026-11-30 09:13:14 [main] INFO  api.test.UserTests - ********  Deleted User***************

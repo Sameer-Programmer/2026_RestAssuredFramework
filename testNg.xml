@@ -10,7 +10,7 @@
         <classes>
           <!--  <class name="api.test.UserTests"></class>
             <class name="api.test.DDTests"></class> -->
-            <class name="api.test.UserTests2"></class>
+            <class name="api.test.UserTests"></class>
         </classes>
     </test>
 </suite>
