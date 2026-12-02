@@ -8,7 +8,7 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 
-public class Pet {
+public class PetPayload {
 
     private Long id;
     private Category category; // single Object Class required

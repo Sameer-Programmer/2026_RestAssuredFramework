@@ -1,4 +1,4 @@
-package api.endPoints;
+package api.routes;
 
 import java.util.Locale;
 import java.util.ResourceBundle;

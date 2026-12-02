@@ -42,4 +42,23 @@ public class DataProviders {
         return apidata;
     }
 
+    @DataProvider(name = "PetData")
+    public Object[][] getPetData() throws IOException {
+        String path = System.getProperty("user.dir")
+                + "/TestData/API_Automation_TestData.xlsx";
+        ExcelUtility xlUtil = new ExcelUtility(path);
+
+        int rowCount = xlUtil.getRowCount("PetData");
+        int colCount = xlUtil.getCellCount("PetData", 1);
+        Object[][] petData = new Object[rowCount][colCount];
+
+        for (int i = 1; i <= rowCount; i++) {
+            for (int j = 0; j < colCount; j++) {
+                petData[i - 1][j] = xlUtil.getCellData("PetData", i, j);
+            }
+        }
+
+        return petData;
+    }
+
 }

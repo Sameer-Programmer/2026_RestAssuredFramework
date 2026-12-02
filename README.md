@@ -259,6 +259,12 @@ Create utility classes
 
 The Data Provider reads data from Excel and supplies it to TestNG test methods.
 
+### Pet API Excel Data
+
+The `PetData` worksheet in `TestData/API_Automation_TestData.xlsx` supplies rows to the `PetData` TestNG data provider. Its required headers are `CaseId`, `Category`, `Name`, `PhotoUrl`, `Tag`, and `Status`. `PetDataDrivenTests` creates and retrieves a petPayload for each valid row, asserts the response fields, and deletes the created petPayload after the test.
+
+The petPayload ID is runtime data returned by the API, so it is not stored in Excel. The CRUD suite stores that ID in TestNG `ITestContext` for dependent tests and Store API workflows.
+
 Benefits
 
 * No hardcoded test data
