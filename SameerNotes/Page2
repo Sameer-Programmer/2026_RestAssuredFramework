@@ -5,7 +5,7 @@ Step 2-Update POM.XML file
 Create folder structure
 Under Test/Java
 -api.endpoints
--api.payload
+-api.pojo
 -api.test
 -api.utilities
 

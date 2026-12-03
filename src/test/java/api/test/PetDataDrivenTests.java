@@ -1,7 +1,7 @@
 package api.test;
 
 import api.endPoints.PetEndPoints;
-import api.payload.PetPayload;
+import api.pojo.Pet;
 import api.utilities.DataProviders;
 import io.restassured.response.Response;
 import org.testng.Assert;
@@ -21,7 +21,7 @@ public class PetDataDrivenTests {
             String photoUrl,
             String tagName,
             String status) {
-        PetPayload payload = createPetPayload(categoryName, name, photoUrl, tagName, status);
+        Pet payload = createPetPayload(categoryName, name, photoUrl, tagName, status);
 
         Response createResponse = PetEndPoints.createPet(payload);
         logResponse("Create Pet [" + caseId + "]", createResponse);
@@ -54,16 +54,16 @@ public class PetDataDrivenTests {
         }
     }
 
-    private PetPayload createPetPayload(
+    private Pet createPetPayload(
             String categoryName, String name, String photoUrl, String tagName, String status) {
-        PetPayload payload = new PetPayload();
-        PetPayload.Category category = new PetPayload.Category();
+        Pet payload = new Pet();
+        Pet.Category category = new Pet.Category();
         category.setName(categoryName);
         payload.setCategory(category);
         payload.setName(name);
         payload.setPhotoUrls(List.of(photoUrl));
 
-        PetPayload.Tag tag = new PetPayload.Tag();
+        Pet.Tag tag = new Pet.Tag();
         tag.setName(tagName);
         payload.setTags(List.of(tag));
         payload.setStatus(status);

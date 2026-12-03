@@ -1,5 +1,5 @@
 
-package api.payload;
+package api.pojo;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 
@@ -8,7 +8,7 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 
-public class PetPayload {
+public class Pet {
 
     private Long id;
     private Category category; // single Object Class required

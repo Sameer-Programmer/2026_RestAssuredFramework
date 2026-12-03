@@ -1,6 +1,6 @@
 package api.endPoints;
 
-import api.payload.User;
+import api.pojo.User;
 import api.routes.Routes;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;

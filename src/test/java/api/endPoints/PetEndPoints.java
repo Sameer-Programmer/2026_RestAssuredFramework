@@ -1,7 +1,7 @@
 
 package api.endPoints;
 
-import api.payload.PetPayload;
+import api.pojo.Pet;
 import api.routes.Routes;
 import api.utilities.ConfigReader;
 
@@ -23,7 +23,7 @@ public class PetEndPoints {
     }
 
     // Create Pet
-    public static Response createPet(PetPayload payload) {
+    public static Response createPet(Pet payload) {
 
         return request()
                 .contentType(ContentType.JSON)
@@ -68,7 +68,7 @@ public class PetEndPoints {
     }
 
     // Update Pet
-    public static Response updatePet(PetPayload payload) {
+    public static Response updatePet(Pet payload) {
 
         return request()
                 .contentType(ContentType.JSON)

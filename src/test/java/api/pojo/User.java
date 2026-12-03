@@ -1,4 +1,4 @@
-package api.payload;
+package api.pojo;
 
 public class User {
 

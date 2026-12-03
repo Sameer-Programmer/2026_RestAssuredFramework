@@ -47,7 +47,7 @@ public class DataProviders {
     public Object[][] getPetData() throws IOException {
 
         String path = System.getProperty("user.dir")
-                + "\\src\\test\\resources\\testData\\API_Automation_TestData.xlsx";
+                + "/TestData/API_Automation_TestData.xlsx";
 
         ExcelUtility excel = new ExcelUtility(path);
 

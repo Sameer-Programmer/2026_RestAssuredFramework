@@ -1,7 +1,7 @@
 package api.test;
 
 import api.endPoints.UserEndPoints;
-import api.payload.User;
+import api.pojo.User;
 import api.utilities.DataProviders;
 import io.restassured.response.Response;
 import org.testng.Assert;
