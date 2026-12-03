@@ -68,6 +68,7 @@ public class PetTests {
 
         // Verify updated data
         Response updatedGetResponse = PetEndPoints.getPet(createdPetId);
+        System.out.println("Below updated Data ");
         updatedGetResponse.then().log().all();
         Assert.assertEquals(updatedGetResponse.getStatusCode(), 200, updatedGetResponse.asString());
         Assert.assertEquals(updatedGetResponse.jsonPath().getString("name"), updatedName);
