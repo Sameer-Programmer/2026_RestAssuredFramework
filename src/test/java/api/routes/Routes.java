@@ -24,5 +24,6 @@ public class Routes {
     public static final String pet_update_url = ROUTES.getString("pet_update_url");
     public static final String pet_update_name_status_url = ROUTES.getString("pet_update_name_status_url");
     public static final String pet_delete_url = ROUTES.getString("pet_delete_url");
+    public static final String store_order_url = ROUTES.getString("store_order_url");
 
 }

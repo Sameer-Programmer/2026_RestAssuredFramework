@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="MasterSuite">
+<suite name="MasterSuite" parallel="methods" thread-count="6">
     <listeners>
         <listener class-name="api.utilities.ExtentReportManager"/>
     </listeners>
@@ -11,6 +11,7 @@
           <!--  <class name="api.test.DDTests"></class> -->
         <!--    <class name="api.test.UserTests"></class> -->
             <class name="api.test.PetTests"></class>
+            <class name="api.test.StoreTests"></class>
          <!--   <class name="api.test.PetDataDrivenTests"></class> -->
         </classes>
     </test>

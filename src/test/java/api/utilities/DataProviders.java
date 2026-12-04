@@ -43,7 +43,7 @@ public class DataProviders {
     }
 
 
-    @DataProvider(name = "PetData")
+    @DataProvider(name = "PetData", parallel = true)
     public Object[][] getPetData() throws IOException {
 
         String path = System.getProperty("user.dir")
@@ -70,5 +70,50 @@ public class DataProviders {
         return data;
     }
 
+    @DataProvider(name = "StoreOrderData")
+    public Object[][] getStoreOrderData() throws IOException {
+
+        String path = System.getProperty("user.dir")
+                + "/TestData/API_Automation_TestData.xlsx";
+
+        ExcelUtility excel = new ExcelUtility(path);
+        String sheetName = "StoreOrderData";
+        int rowCount = excel.getRowCount(sheetName);
+        Object[][] data = new Object[rowCount][4];
+
+        for (int i = 1; i <= rowCount; i++) {
+            for (int j = 0; j < 4; j++) {
+                data[i - 1][j] = excel.getCellData(sheetName, i, j + 1);
+            }
+        }
+
+        return data;
+    }
+
+    @DataProvider(name = "StoreOrderByPetData", parallel = true)
+    public Object[][] getStoreOrderDataByPet() throws IOException {
+
+        String path = System.getProperty("user.dir")
+                + "/TestData/API_Automation_TestData.xlsx";
+        ExcelUtility excel = new ExcelUtility(path);
+        int petRowCount = excel.getRowCount("PetData");
+        int orderRowCount = excel.getRowCount("StoreOrderData");
+        Object[][] data = new Object[petRowCount * orderRowCount][5];
+
+        int dataRow = 0;
+        for (int petRow = 1; petRow <= petRowCount; petRow++) {
+            String caseId = excel.getCellData("PetData", petRow, 0);
+            for (int orderRow = 1; orderRow <= orderRowCount; orderRow++) {
+                data[dataRow][0] = caseId;
+                for (int column = 1; column < 5; column++) {
+                    data[dataRow][column] =
+                            excel.getCellData("StoreOrderData", orderRow, column);
+                }
+                dataRow++;
+            }
+        }
+
+        return data;
+    }
 
 }
