@@ -1,6 +1,7 @@
 package api.test;
 
 import api.endPoints.UserEndPoints;
+import api.payload.UserPayloadBuilder;
 import api.pojo.User;
 import com.github.javafaker.Faker;
 import io.restassured.response.Response;
@@ -22,14 +23,15 @@ public class UserTests {
     public void setup() {
 
         System.out.println("Inside BeforeClass");
-        userPayload.setId(faker.idNumber().hashCode());
-        userPayload.setUsername(faker.name().username());
-        userPayload.setFirstName(faker.name().firstName());
-        userPayload.setLastName(faker.name().lastName());
-        userPayload.setEmail(faker.internet().safeEmailAddress());
-        userPayload.setPassword(faker.internet().password(5, 10));
-        userPayload.setPhone(faker.phoneNumber().cellPhone());
-        userPayload.setUserStatus(0);
+        userPayload = UserPayloadBuilder.createUserPayload(
+                faker.idNumber().hashCode(),
+                faker.name().username(),
+                faker.name().firstName(),
+                faker.name().lastName(),
+                faker.internet().safeEmailAddress(),
+                faker.internet().password(5, 10),
+                faker.phoneNumber().cellPhone(),
+                0);
         System.out.println("Generated Username: " + userPayload.getUsername());
 
     }
@@ -72,9 +74,15 @@ public class UserTests {
          System.out.println("Inside testUpdateUserMethod");
          System.out.println(userPayload.getUsername());
 
-        userPayload.setFirstName(faker.name().firstName());
-        userPayload.setLastName(faker.name().lastName());
-        userPayload.setEmail(faker.internet().safeEmailAddress());
+        userPayload = UserPayloadBuilder.createUserPayload(
+                userPayload.getId(),
+                userPayload.getUsername(),
+                faker.name().firstName(),
+                faker.name().lastName(),
+                faker.internet().safeEmailAddress(),
+                userPayload.getPassword(),
+                userPayload.getPhone(),
+                userPayload.getUserStatus());
 
         Response response = UserEndPoints.updateUser(userPayload.getUsername(), userPayload);
 

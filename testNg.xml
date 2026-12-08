@@ -9,7 +9,7 @@
         <parameter name="browser" value="chrome"></parameter>
         <classes>
           <!--  <class name="api.test.DDTests"></class> -->
-        <!--    <class name="api.test.UserTests"></class> -->
+          <class name="api.test.UserTests"></class>
             <class name="api.test.PetTests"></class>
             <class name="api.test.StoreTests"></class>
          <!--   <class name="api.test.PetDataDrivenTests"></class> -->
