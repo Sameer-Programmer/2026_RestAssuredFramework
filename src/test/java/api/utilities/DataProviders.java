@@ -69,6 +69,8 @@ public class DataProviders {
 
         return data;
     }
+    //We wrote parallel = true because we want TestNG
+    // to execute multiple Pet test-data rows simultaneously instead of executing them one after another.
 
     @DataProvider(name = "StoreOrderData")
     public Object[][] getStoreOrderData() throws IOException {

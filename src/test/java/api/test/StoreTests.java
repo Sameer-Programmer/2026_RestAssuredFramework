@@ -21,8 +21,7 @@ public class StoreTests {
             String shipDate,
             String status,
             String complete) {
-        long petId = PetTests.getPetId(context, caseId);
-
+       long petId = (Long) context.getAttribute("petId_"+caseId);
         StoreOrder order = StoreOrderPayloadBuilder.createStoreOrderPayload(
                 petId, quantity, shipDate, status, complete);
         Response response = StoreEndPoints.createOrder(order);
